@@ -52,6 +52,11 @@
 				#clock-cells = <1>;
 			};
 
+			scmi_sensors: protocol@15 {
+				reg = <0x15>;
+				#thermal-sensor-cells = <1>;
+			};
+
 			scmi_reset: protocol@16 {
 				reg = <0x16>;
 				#reset-cells = <1>;
@@ -190,6 +195,97 @@
 			 <&mfis 0 (MFIS_CHANNEL_IICR | MFIS_CHANNEL_RX)>;
 		mbox-names = "tx", "rx";
 	 };
+
+	/*
+	 * The four TSCs the SCP reports over SCMI sensor protocol 0x15, in the
+	 * order it declares them. Each covers a different part of the die, so
+	 * they are separate zones rather than one aggregate.
+	 *
+	 * Trip temperatures sit below the limit the SCP enforces for itself
+	 * (110 degC), so Linux acts first and the firmware stays the backstop
+	 * for the case where the kernel cannot.
+	 */
+	thermal-zones {
+		tsc1-dbsc {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+			thermal-sensors = <&scmi_sensors 0>;
+
+			trips {
+				tsc1_alert: trip-point0 {
+					temperature = <95000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				tsc1_crit: trip-point1 {
+					temperature = <105000>;
+					hysteresis = <0>;
+					type = "critical";
+				};
+			};
+		};
+
+		tsc2-scp-rt {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+			thermal-sensors = <&scmi_sensors 1>;
+
+			trips {
+				tsc2_alert: trip-point0 {
+					temperature = <95000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				tsc2_crit: trip-point1 {
+					temperature = <105000>;
+					hysteresis = <0>;
+					type = "critical";
+				};
+			};
+		};
+
+		tsc3-npu-apu {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+			thermal-sensors = <&scmi_sensors 2>;
+
+			trips {
+				tsc3_alert: trip-point0 {
+					temperature = <95000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				tsc3_crit: trip-point1 {
+					temperature = <105000>;
+					hysteresis = <0>;
+					type = "critical";
+				};
+			};
+		};
+
+		tsc4-dsp {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+			thermal-sensors = <&scmi_sensors 3>;
+
+			trips {
+				tsc4_alert: trip-point0 {
+					temperature = <95000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				tsc4_crit: trip-point1 {
+					temperature = <105000>;
+					hysteresis = <0>;
+					type = "critical";
+				};
+			};
+		};
+	};
 };
 
 &extal_clk {
