@@ -535,6 +535,20 @@ static int __tag##_probe(struct platform_device *pdev)			       \
 	if (ret)							       \
 		goto err;						       \
 									       \
+	/*								       \
+	 * Bind only once the core instance has probed. When this device       \
+	 * binds, fw_devlink hands it the consumers of every protocol child     \
+	 * node that has no device yet.					       \
+	 */								       \
+	device_lock(&spdev->dev);					       \
+	if (!device_is_bound(&spdev->dev))				       \
+		ret = -EPROBE_DEFER;					       \
+	device_unlock(&spdev->dev);					       \
+	if (ret) {							       \
+		platform_device_unregister(spdev);			       \
+		return dev_err_probe(dev, ret, "SCMI core instance not ready\n"); \
+	}								       \
+									       \
 	return devm_add_action_or_reset(dev, __tag##_dev_free, spdev);	       \
 									       \
 err:									       \
