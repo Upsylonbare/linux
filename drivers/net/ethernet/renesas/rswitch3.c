@@ -2818,11 +2818,12 @@ static int renesas_eth_sw_probe(struct platform_device *pdev)
 
 	ret = rsw3_init(priv);
 	if (ret < 0) {
+		clk_bulk_disable_unprepare(priv->num_clks, priv->clks);
 		if (!parallel_mode) {
 			pm_runtime_put(&pdev->dev);
 			pm_runtime_disable(&pdev->dev);
 		}
-		goto err_sw_probe;
+		return ret;
 	}
 
 	device_set_wakeup_capable(&pdev->dev, 1);
