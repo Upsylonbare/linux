@@ -34,6 +34,7 @@
 			mbox-names = "tx", "rx";
 			shmem = <&scmi_tx_shmem>, <&scmi_rx_shmem>;
 			arm,no-completion-irq;
+			arm,max-msg-size = <224>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 
