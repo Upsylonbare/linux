@@ -2727,6 +2727,7 @@ static int renesas_eth_sw_probe(struct platform_device *pdev)
 	struct rsw3_private *priv;
 	struct resource *res, *res_ptp;
 	int ret;
+	int i;
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -2735,16 +2736,20 @@ static int renesas_eth_sw_probe(struct platform_device *pdev)
 	mutex_init(&priv->tsnes_lock);
 	priv->tsnes_attached = 0;
 
-	priv->clk = devm_clk_get(&pdev->dev, NULL);
-	if (IS_ERR(priv->clk)) {
-		dev_warn(&pdev->dev, "no input clock; will use fallback frequency for PSMCS (%pe)\n",
-			 priv->clk);
-		priv->clk = NULL;
-	} else {
-		ret = clk_prepare_enable(priv->clk);
-		if (ret) {
-			dev_warn(&pdev->dev, "Clock enable failed (%d); using fallback\n", ret);
-			priv->clk = NULL;
+	ret = devm_clk_bulk_get_all(&pdev->dev, &priv->clks);
+	if (ret < 0)
+		return dev_err_probe(&pdev->dev, ret, "failed to get clocks\n");
+	priv->num_clks = ret;
+
+	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clks);
+	if (ret)
+		return dev_err_probe(&pdev->dev, ret, "failed to enable clocks\n");
+
+	/* The core clock is the one whose rate the MDC divider derives from */
+	for (i = 0; i < priv->num_clks; i++) {
+		if (priv->clks[i].id && !strcmp(priv->clks[i].id, "rsw3")) {
+			priv->clk = priv->clks[i].clk;
+			break;
 		}
 	}
 
@@ -2825,7 +2830,7 @@ static int renesas_eth_sw_probe(struct platform_device *pdev)
 	return 0;
 
 err_sw_probe:
-	clk_disable_unprepare(priv->clk);
+	clk_bulk_disable_unprepare(priv->num_clks, priv->clks);
 
 	return ret;
 }
@@ -2858,10 +2863,9 @@ static void renesas_eth_sw_remove(struct platform_device *pdev)
 {
 	struct rsw3_private *priv = platform_get_drvdata(pdev);
 
-	if (priv->clk)
-		clk_disable_unprepare(priv->clk);
-
 	rsw3_deinit(priv);
+
+	clk_bulk_disable_unprepare(priv->num_clks, priv->clks);
 
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
@@ -2897,7 +2901,7 @@ static int renesas_eth_sw_suspend(struct device *dev)
 		etha_mii->operated = false;
 	}
 
-	clk_disable_unprepare(priv->clk);
+	clk_bulk_disable_unprepare(priv->num_clks, priv->clks);
 
 	return 0;
 }
@@ -2907,10 +2911,12 @@ static int renesas_eth_sw_resume(struct device *dev)
 	struct rsw3_private *priv = dev_get_drvdata(dev);
 	struct net_device *ndev;
 	unsigned int i;
+	int ret;
 
-	if (clk_prepare_enable(priv->clk)) {
-		dev_warn(dev, "Failed to enable clock, will use fallback frequency\n");
-		priv->clk = NULL;
+	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clks);
+	if (ret) {
+		dev_err(dev, "failed to enable clocks: %d\n", ret);
+		return ret;
 	}
 
 	rsw3_clock_enable(priv);

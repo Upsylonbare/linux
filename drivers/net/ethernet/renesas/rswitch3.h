@@ -1198,6 +1198,8 @@ struct rsw3_private {
 
 	spinlock_t lock;	/* lock interrupt registers' control */
 	struct mutex m_lock;
+	struct clk_bulk_data *clks;
+	int num_clks;
 	struct clk *clk;
 
 	bool gwca_halt;
