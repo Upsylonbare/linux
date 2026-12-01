@@ -1310,8 +1310,12 @@ static int scmi_perf_protocol_init(const struct scmi_protocol_handle *ph)
 		struct perf_dom_info *dom = pinfo->dom_info + domain;
 
 		dom->id = domain;
-		scmi_perf_domain_attributes_get(ph, dom, pinfo->notify_lim_cmd,
-						pinfo->notify_lvl_cmd, version);
+		ret = scmi_perf_domain_attributes_get(ph, dom,
+						      pinfo->notify_lim_cmd,
+						      pinfo->notify_lvl_cmd, version);
+		if (ret)
+			continue;
+
 		scmi_perf_describe_levels_get(ph, dom, version);
 
 		if (dom->perf_fastchannels)
