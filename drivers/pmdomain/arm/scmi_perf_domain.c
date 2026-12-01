@@ -119,6 +119,10 @@ static int scmi_perf_domain_probe(struct scmi_device *sdev)
 
 	for (i = 0; i < num_domains; i++, scmi_pd++) {
 		scmi_pd->info = perf_ops->info_get(ph, i);
+		if (IS_ERR(scmi_pd->info)) {
+			dev_dbg(dev, "skipping perf domain %d\n", i);
+			continue;
+		}
 
 		scmi_pd->domain_id = i;
 		scmi_pd->perf_ops = perf_ops;
