@@ -81,7 +81,7 @@ static int pinctrl_scmi_gpio_mux_set(struct scmi_pinctrl *pmx, unsigned int pin)
 {
 	unsigned int nr_functions, nr_elems, nr_pins;
 	const unsigned int *elems, *pins;
-	bool pin_only, gpio;
+	bool pin_only, gpio, denied = false;
 	int ret;
 
 	nr_functions = pinctrl_ops->count_get(pmx->ph, FUNCTION_TYPE);
@@ -106,6 +106,10 @@ static int pinctrl_scmi_gpio_mux_set(struct scmi_pinctrl *pmx, unsigned int pin)
 			}
 
 			ret = pinctrl_ops->group_pins_get(pmx->ph, elems[i], &pins, &nr_pins);
+			if (ret == -EACCES) {
+				denied = true;
+				continue;
+			}
 			if (ret)
 				return ret;
 
@@ -113,6 +117,9 @@ static int pinctrl_scmi_gpio_mux_set(struct scmi_pinctrl *pmx, unsigned int pin)
 				return pinctrl_ops->mux_set(pmx->ph, func, elems[i]);
 		}
 	}
+
+	if (denied)
+		return -EACCES;
 
 	dev_dbg(pmx->dev, "No GPIO function for pin %u, mux left unchanged\n", pin);
 
