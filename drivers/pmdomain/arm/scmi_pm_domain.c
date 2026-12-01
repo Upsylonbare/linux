@@ -78,7 +78,12 @@ static int scmi_pm_domain_probe(struct scmi_device *sdev)
 	for (i = 0; i < num_domains; i++, scmi_pd++) {
 		u32 state;
 
-		if (power_ops->state_get(ph, i, &state)) {
+		ret = power_ops->state_get(ph, i, &state);
+		if (ret == -EACCES) {
+			dev_dbg(dev, "skipping denied domain %d\n", i);
+			continue;
+		}
+		if (ret) {
 			dev_warn(dev, "failed to get state for domain %d\n", i);
 			continue;
 		}
