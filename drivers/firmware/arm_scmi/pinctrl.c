@@ -710,8 +710,8 @@ static int scmi_pinctrl_get_function_info(const struct scmi_protocol_handle *ph,
 		return ret;
 
 	if (!func->nr_groups) {
-		dev_err(ph->dev, "Function %d has 0 elements", selector);
-		return -ENODATA;
+		func->present = true;
+		return 0;
 	}
 
 	func->groups = kmalloc_array(func->nr_groups, sizeof(*func->groups),
