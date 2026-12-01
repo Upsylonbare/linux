@@ -41,6 +41,7 @@ struct scmi_pinctrl {
 	struct scmi_protocol_handle *ph;
 	struct pinctrl_dev *pctldev;
 	struct pinctrl_desc pctl_desc;
+	unsigned int *group_ids;
 };
 
 static const struct pinctrl_ops pinctrl_scmi_pinctrl_ops = {
@@ -58,7 +59,7 @@ static int pinctrl_scmi_func_set_mux(struct pinctrl_dev *pctldev,
 {
 	struct scmi_pinctrl *pmx = pinctrl_dev_get_drvdata(pctldev);
 
-	return pinctrl_ops->mux_set(pmx->ph, selector, group);
+	return pinctrl_ops->mux_set(pmx->ph, selector, pmx->group_ids[group]);
 }
 
 static int pinctrl_scmi_request(struct pinctrl_dev *pctldev,
@@ -445,8 +446,8 @@ static int pinctrl_scmi_pinconf_group_set(struct pinctrl_dev *pctldev,
 		}
 	}
 
-	ret = pinctrl_ops->settings_conf(pmx->ph, group, GROUP_TYPE,
-					 num_configs, p_config_type,
+	ret = pinctrl_ops->settings_conf(pmx->ph, pmx->group_ids[group],
+					 GROUP_TYPE, num_configs, p_config_type,
 					 p_config_value);
 	if (ret)
 		dev_err(pmx->dev, "Error parsing config %d", ret);
@@ -477,8 +478,8 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
 		return ret;
 	}
 
-	ret = pinctrl_ops->settings_get_one(pmx->ph, group, GROUP_TYPE, type,
-					    &config_value);
+	ret = pinctrl_ops->settings_get_one(pmx->ph, pmx->group_ids[group],
+					    GROUP_TYPE, type, &config_value);
 	/* Convert SCMI error code to PINCTRL expected error code */
 	if (ret == -EOPNOTSUPP)
 		return -ENOTSUPP;
@@ -578,6 +579,11 @@ static int pinctrl_scmi_get_groups(struct scmi_pinctrl *pmx)
 
 	nr_groups = pinctrl_ops->count_get(pmx->ph, GROUP_TYPE);
 
+	pmx->group_ids = devm_kmalloc_array(pmx->dev, nr_groups,
+					    sizeof(*pmx->group_ids), GFP_KERNEL);
+	if (!pmx->group_ids)
+		return -ENOMEM;
+
 	for (i = 0; i < nr_groups; i++) {
 		ret = pinctrl_ops->name_get(pmx->ph, i, GROUP_TYPE, &gname);
 		if (ret)
@@ -602,6 +608,7 @@ static int pinctrl_scmi_get_groups(struct scmi_pinctrl *pmx)
 				gname, i, ret);
 			return -EINVAL;
 		}
+		pmx->group_ids[ret] = i;
 	}
 
 	return 0;
