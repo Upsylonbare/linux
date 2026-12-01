@@ -506,7 +506,7 @@ static const struct pinconf_ops pinctrl_scmi_pinconf_ops = {
 
 static int pinctrl_scmi_get_functions(struct scmi_pinctrl *pmx)
 {
-	unsigned int nr_funcs, nr_groups, i, j;
+	unsigned int nr_funcs, nr_groups, nr_allowed, i, j;
 	const unsigned int *group_ids;
 	struct pinfunction func;
 	bool pin_only, gpio;
@@ -534,27 +534,31 @@ static int pinctrl_scmi_get_functions(struct scmi_pinctrl *pmx)
 
 		if (pin_only)
 			nr_groups = 0;
-		else if (!nr_groups)
-			dev_warn(pmx->dev,
-				 "Function %s contains no groups\n",
-				 fname);
 
 		gnames = devm_kmalloc_array(pmx->dev, nr_groups,
 					    sizeof(*gnames), GFP_KERNEL);
 		if (!gnames)
 			return -ENOMEM;
 
+		nr_allowed = 0;
 		for (j = 0; j < nr_groups; j++) {
 			ret = pinctrl_ops->name_get(pmx->ph, group_ids[j],
-						    GROUP_TYPE, &gnames[j]);
+						    GROUP_TYPE, &gnames[nr_allowed]);
+			if (ret == -EACCES)
+				continue;
 			if (ret)
 				return ret;
+			nr_allowed++;
 		}
 
+		if (!pin_only && !nr_allowed)
+			dev_dbg(pmx->dev, "Function %s contains no groups\n",
+				fname);
+
 		if (gpio)
-			func = PINCTRL_GPIO_PINFUNCTION(fname, gnames, nr_groups);
+			func = PINCTRL_GPIO_PINFUNCTION(fname, gnames, nr_allowed);
 		else
-			func = PINCTRL_PINFUNCTION(fname, gnames, nr_groups);
+			func = PINCTRL_PINFUNCTION(fname, gnames, nr_allowed);
 
 		ret = pinmux_generic_add_pinfunction(pmx->pctldev, &func, NULL);
 		if (ret < 0)
