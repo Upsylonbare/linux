@@ -572,7 +572,7 @@ static int pinctrl_scmi_get_functions(struct scmi_pinctrl *pmx)
 
 static int pinctrl_scmi_get_groups(struct scmi_pinctrl *pmx)
 {
-	unsigned int nr_groups, nr_pins, i;
+	unsigned int nr_groups, nr_pins, nr_allowed = 0, i;
 	const unsigned int *pins;
 	const char *gname;
 	int ret;
@@ -586,6 +586,8 @@ static int pinctrl_scmi_get_groups(struct scmi_pinctrl *pmx)
 
 	for (i = 0; i < nr_groups; i++) {
 		ret = pinctrl_ops->name_get(pmx->ph, i, GROUP_TYPE, &gname);
+		if (ret == -EACCES)
+			continue;
 		if (ret)
 			return ret;
 
@@ -602,13 +604,13 @@ static int pinctrl_scmi_get_groups(struct scmi_pinctrl *pmx)
 						nr_pins, NULL);
 		if (ret < 0)
 			return ret;
-		if (ret != i) {
+		if (ret != nr_allowed) {
 			dev_err(pmx->dev,
 				"Duplicate group name: %s index: %u selector: %d\n",
 				gname, i, ret);
 			return -EINVAL;
 		}
-		pmx->group_ids[ret] = i;
+		pmx->group_ids[nr_allowed++] = i;
 	}
 
 	return 0;
