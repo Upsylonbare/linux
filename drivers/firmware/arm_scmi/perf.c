@@ -921,6 +921,9 @@ scmi_dvfs_transition_latency_get(const struct scmi_protocol_handle *ph,
 	if (IS_ERR(dom))
 		return PTR_ERR(dom);
 
+	if (!dom->opp_count)
+		return 0;
+
 	/* uS to nS */
 	return dom->opp[dom->opp_count - 1].trans_latency_us * 1000;
 }
