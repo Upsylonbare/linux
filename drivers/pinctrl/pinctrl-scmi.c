@@ -611,7 +611,7 @@ static int pinctrl_scmi_get_pins(struct scmi_pinctrl *pmx,
 				 struct pinctrl_desc *desc)
 {
 	struct pinctrl_pin_desc *pins;
-	unsigned int npins;
+	unsigned int npins, nr_allowed = 0;
 	int ret, i;
 
 	npins = pinctrl_ops->count_get(pmx->ph, PIN_TYPE);
@@ -624,20 +624,24 @@ static int pinctrl_scmi_get_pins(struct scmi_pinctrl *pmx,
 		return -ENOMEM;
 
 	for (i = 0; i < npins; i++) {
-		pins[i].number = i;
+		pins[nr_allowed].number = i;
 		/*
 		 * The memory for name is handled by the scmi firmware driver,
 		 * no need free here
 		 */
-		ret = pinctrl_ops->name_get(pmx->ph, i, PIN_TYPE, &pins[i].name);
+		ret = pinctrl_ops->name_get(pmx->ph, i, PIN_TYPE,
+					    &pins[nr_allowed].name);
+		if (ret == -EACCES)
+			continue;
 		if (ret)
 			return dev_err_probe(pmx->dev, ret,
 					     "Can't get name for pin %d", i);
+		nr_allowed++;
 	}
 
-	desc->npins = npins;
+	desc->npins = nr_allowed;
 	desc->pins = pins;
-	dev_dbg(pmx->dev, "got pins %u", npins);
+	dev_dbg(pmx->dev, "got pins %u", nr_allowed);
 
 	return 0;
 }
