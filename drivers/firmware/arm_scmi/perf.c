@@ -526,7 +526,7 @@ scmi_perf_info_get(const struct scmi_protocol_handle *ph, u32 domain)
 	struct perf_dom_info *dom;
 
 	dom = scmi_perf_domain_lookup(ph, domain);
-	if (IS_ERR(dom))
+	if (IS_ERR(dom) || !dom->opp_count)
 		return ERR_PTR(-EINVAL);
 
 	return &dom->info;
