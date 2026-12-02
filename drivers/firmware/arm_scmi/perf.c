@@ -147,6 +147,7 @@ struct scmi_msg_resp_perf_describe_levels_v4 {
 
 struct perf_dom_info {
 	u32 id;
+	int attr_err;
 	bool set_limits;
 	bool perf_limit_notify;
 	bool perf_level_notify;
@@ -526,7 +527,13 @@ scmi_perf_info_get(const struct scmi_protocol_handle *ph, u32 domain)
 	struct perf_dom_info *dom;
 
 	dom = scmi_perf_domain_lookup(ph, domain);
-	if (IS_ERR(dom) || !dom->opp_count)
+	if (IS_ERR(dom))
+		return ERR_CAST(dom);
+
+	if (dom->attr_err)
+		return ERR_PTR(dom->attr_err);
+
+	if (!dom->opp_count)
 		return ERR_PTR(-EINVAL);
 
 	return &dom->info;
@@ -1316,6 +1323,7 @@ static int scmi_perf_protocol_init(const struct scmi_protocol_handle *ph)
 		ret = scmi_perf_domain_attributes_get(ph, dom,
 						      pinfo->notify_lim_cmd,
 						      pinfo->notify_lvl_cmd, version);
+		dom->attr_err = ret;
 		if (ret)
 			continue;
 
