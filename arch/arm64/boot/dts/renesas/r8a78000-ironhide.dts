@@ -202,19 +202,19 @@
 	 * they are separate zones rather than one aggregate.
 	 */
 	thermal-zones {
-		tsc1-dbsc {
+		dbsc-thermal {
 			thermal-sensors = <&scmi_sensors 0>;
 		};
 
-		tsc2-scp-rt {
+		scp-rt-thermal {
 			thermal-sensors = <&scmi_sensors 1>;
 		};
 
-		tsc3-npu-apu {
+		npu-apu-thermal {
 			thermal-sensors = <&scmi_sensors 2>;
 		};
 
-		tsc4-dsp {
+		dsp-thermal {
 			thermal-sensors = <&scmi_sensors 3>;
 		};
 	};
