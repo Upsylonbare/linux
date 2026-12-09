@@ -1,0 +1,218 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * Device Tree Source for the Ironhide board, pins controlled through SCMI
+ *
+ * Copyright (C) 2026 BayLibre, SAS
+ */
+
+#include "r8a78000-ironhide.dts"
+
+/delete-node/ &eth25g2_pins;
+/delete-node/ &ethes0_pins;
+/delete-node/ &hscif0_pins;
+/delete-node/ &hscif1_pins;
+/delete-node/ &msiof0_pins;
+/delete-node/ &msiof6_pins;
+/delete-node/ &rsw3_pins;
+/delete-node/ &scif0_pins;
+/delete-node/ &scif1_pins;
+/delete-node/ &scif_clk_pins;
+/delete-node/ &usb20_pins;
+/delete-node/ &usb21_pins;
+/delete-node/ &usb30_pins;
+/delete-node/ &usb31_pins;
+
+/ {
+	model = "Renesas Ironhide board based on r8a78000, SCMI pin control";
+};
+
+&gpio0 {
+	gpio-ranges = <&scmi_pinctrl 0 0 28>;
+};
+
+&gpio1 {
+	gpio-ranges = <&scmi_pinctrl 0 28 22>;
+};
+
+&gpio2 {
+	gpio-ranges = <&scmi_pinctrl 0 50 29>;
+};
+
+&gpio3 {
+	gpio-ranges = <&scmi_pinctrl 0 79 17>;
+};
+
+&gpio4 {
+	gpio-ranges = <&scmi_pinctrl 0 96 16>;
+};
+
+&gpio5 {
+	gpio-ranges = <&scmi_pinctrl 0 112 23>;
+};
+
+&gpio6 {
+	gpio-ranges = <&scmi_pinctrl 0 135 31>;
+};
+
+&gpio7 {
+	gpio-ranges = <&scmi_pinctrl 0 166 31>;
+};
+
+&gpio8 {
+	gpio-ranges = <&scmi_pinctrl 0 197 16>, <&scmi_pinctrl 26 213 6>;
+};
+
+&gpio9 {
+	gpio-ranges = <&scmi_pinctrl 0 219 17>;
+};
+
+&gpio10 {
+	gpio-ranges = <&scmi_pinctrl 0 236 14>;
+};
+
+&pfc {
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-names;
+
+	status = "reserved";
+};
+
+&scmi {
+	scmi_pinctrl: protocol@19 {
+		reg = <0x19>;
+
+		pinctrl-0 = <&scif_clk_pins>;
+		pinctrl-names = "default";
+
+		eth25g2_pins: eth25g2-pins {
+			groups = "eth25g2_mdio", "eth25g2_link", "eth25g2_phyint";
+			function = "eth25g2";
+			drive-strength-microamp = <11200>;
+		};
+
+		ethes0_pins: ethes0-pins {
+			groups = "ethes0_match", "ethes0_capture", "ethes0_pps";
+			function = "ethes0";
+			drive-strength-microamp = <11200>;
+		};
+
+		hscif0_pins: hscif0-pins {
+			groups = "hscif0_data", "hscif0_ctrl";
+			function = "hscif0";
+		};
+
+		hscif1_pins: hscif1-pins {
+			groups = "hscif1_data", "hscif1_ctrl";
+			function = "hscif1";
+		};
+
+		msiof0_pins: msiof0-pins {
+			groups = "msiof0_clk", "msiof0_sync", "msiof0_txd", "msiof0_rxd",
+				 "msiof0_ss1", "msiof0_ss2";
+			function = "msiof0";
+		};
+
+		msiof6_pins: msiof6-pins {
+			groups = "msiof6_clk_a", "msiof6_txd_a", "msiof6_rxd_a", "msiof6_ss1_a",
+				 "msiof6_ss2_a";
+			function = "msiof6";
+		};
+
+		rsw3_pins: rsw3-pins {
+			groups = "rsw3_match", "rsw3_capture", "rsw3_pps";
+			function = "rsw3";
+			drive-strength-microamp = <11200>;
+		};
+
+		scif0_pins: scif0-pins {
+			groups = "scif0_data", "scif0_ctrl";
+			function = "scif0";
+		};
+
+		scif1_pins: scif1-pins {
+			groups = "scif1_data", "scif1_ctrl";
+			function = "scif1";
+		};
+
+		scif_clk_pins: scif-clk-pins {
+			groups = "scif_clk";
+			function = "scif_clk";
+		};
+
+		usb20_mux_pins: usb1-mux-pins {
+			groups = "usb1_vbus", "usb1";
+			function = "usb1";
+		};
+
+		usb20_pulldown_pins: usb1-pulldown-pins {
+			pins = "GP_10_4";
+			bias-pull-down;
+		};
+
+		usb20_pullup_pins: usb1-pullup-pins {
+			pins = "GP_10_3", "GP_10_5";
+			bias-pull-up;
+		};
+
+		usb21_mux_pins: usb3-mux-pins {
+			groups = "usb3_vbus", "usb3";
+			function = "usb3";
+		};
+
+		usb21_pulldown_pins: usb3-pulldown-pins {
+			pins = "GP_10_10";
+			bias-pull-down;
+		};
+
+		usb21_pullup_pins: usb3-pullup-pins {
+			pins = "GP_10_9", "GP_10_11";
+			bias-pull-up;
+		};
+
+		usb30_mux_pins: usb0-mux-pins {
+			groups = "usb0_vbus", "usb0";
+			function = "usb0";
+		};
+
+		usb30_pulldown_pins: usb0-pulldown-pins {
+			pins = "GP_10_1";
+			bias-pull-down;
+		};
+
+		usb30_pullup_pins: usb0-pullup-pins {
+			pins = "GP_10_0", "GP_10_2";
+			bias-pull-up;
+		};
+
+		usb31_mux_pins: usb2-mux-pins {
+			groups = "usb2_vbus", "usb2";
+			function = "usb2";
+		};
+
+		usb31_pulldown_pins: usb2-pulldown-pins {
+			pins = "GP_10_7";
+			bias-pull-down;
+		};
+
+		usb31_pullup_pins: usb2-pullup-pins {
+			pins = "GP_10_6", "GP_10_8";
+			bias-pull-up;
+		};
+	};
+};
+
+&usb20 {
+	pinctrl-0 = <&usb20_mux_pins>, <&usb20_pulldown_pins>, <&usb20_pullup_pins>;
+};
+
+&usb21 {
+	pinctrl-0 = <&usb21_mux_pins>, <&usb21_pulldown_pins>, <&usb21_pullup_pins>;
+};
+
+&usb30 {
+	pinctrl-0 = <&usb30_mux_pins>, <&usb30_pulldown_pins>, <&usb30_pullup_pins>;
+};
+
+&usb31 {
+	pinctrl-0 = <&usb31_mux_pins>, <&usb31_pulldown_pins>, <&usb31_pullup_pins>;
+};
