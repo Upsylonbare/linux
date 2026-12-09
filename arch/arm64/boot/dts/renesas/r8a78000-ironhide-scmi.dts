@@ -282,6 +282,54 @@
 	resets = <&scmi_reset SCMI_RESET_I2C8>;
 };
 
+&msiof0 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_SCP_MAIN>;
+	power-domains = <&scmi_devpd SCMI_PD_SCP>;
+	resets = <&scmi_reset SCMI_RESET_MSI0>;
+};
+
+&msiof1 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_SCP_MAIN>;
+	power-domains = <&scmi_devpd SCMI_PD_SCP>;
+	resets = <&scmi_reset SCMI_RESET_MSI1>;
+};
+
+&msiof2 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_SCP_MAIN>;
+	power-domains = <&scmi_devpd SCMI_PD_SCP>;
+	resets = <&scmi_reset SCMI_RESET_MSI2>;
+};
+
+&msiof3 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_SCP_MAIN>;
+	power-domains = <&scmi_devpd SCMI_PD_SCP>;
+	resets = <&scmi_reset SCMI_RESET_MSI3>;
+};
+
+&msiof4 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_MSI4>;
+};
+
+&msiof5 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_MSI5>;
+};
+
+&msiof6 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_MSI6>;
+};
+
+&msiof7 {
+	clocks = <&scmi_clk SCMI_CLOCK_MSO_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_MSI7>;
+};
+
 &pfc {
 	/delete-property/ pinctrl-0;
 	/delete-property/ pinctrl-names;
