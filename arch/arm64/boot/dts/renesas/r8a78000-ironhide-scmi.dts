@@ -234,6 +234,54 @@
 	resets = <&scmi_reset SCMI_RESET_HSCIF3>;
 };
 
+&i2c1 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C1>;
+};
+
+&i2c2 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C2>;
+};
+
+&i2c3 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C3>;
+};
+
+&i2c4 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C4>;
+};
+
+&i2c5 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C5>;
+};
+
+&i2c6 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C6>;
+};
+
+&i2c7 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C7>;
+};
+
+&i2c8 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D8_PERW_BUS>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_I2C8>;
+};
+
 &pfc {
 	/delete-property/ pinctrl-0;
 	/delete-property/ pinctrl-names;
