@@ -6,7 +6,10 @@
  */
 
 #include "r8a78000-ironhide.dts"
+#include "r8a78000-scmi-clock.h"
 #include "r8a78000-scmi-perf.h"
+#include "r8a78000-scmi-power.h"
+#include "r8a78000-scmi-reset.h"
 
 /delete-node/ &eth25g2_pins;
 /delete-node/ &ethes0_pins;
@@ -199,11 +202,75 @@
 	gpio-ranges = <&scmi_pinctrl 0 236 14>;
 };
 
+&hscif0 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_HSCIF0>;
+};
+
+&hscif1 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_HSCIF1>;
+};
+
+&hscif2 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_HSCIF2>;
+};
+
+&hscif3 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_HSCIF3>;
+};
+
 &pfc {
 	/delete-property/ pinctrl-0;
 	/delete-property/ pinctrl-names;
 
 	status = "reserved";
+};
+
+&scif0 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D16_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_SCIF0>;
+};
+
+&scif1 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D16_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_SCIF1>;
+};
+
+&scif3 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D16_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_SCIF3>;
+};
+
+&scif4 {
+	clocks = <&scmi_clk SCMI_CLOCK_SGA_SYNC_D16_PERW_BUS>,
+		 <&scmi_clk SCMI_CLOCK_SGA_SYNC_D4_PERW_BUS>,
+		 <&scif_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
+	resets = <&scmi_reset SCMI_RESET_SCIF4>;
 };
 
 &scmi {
