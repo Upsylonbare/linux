@@ -26,6 +26,36 @@
 /delete-node/ &usb30_pins;
 /delete-node/ &usb31_pins;
 
+/delete-node/ &cpg;
+/delete-node/ &mdlc_aon;
+/delete-node/ &mdlc_cmnn;
+/delete-node/ &mdlc_cmns;
+/delete-node/ &mdlc_ddr0;
+/delete-node/ &mdlc_ddr1;
+/delete-node/ &mdlc_ddr2;
+/delete-node/ &mdlc_ddr3;
+/delete-node/ &mdlc_ddr4;
+/delete-node/ &mdlc_ddr5;
+/delete-node/ &mdlc_ddr6;
+/delete-node/ &mdlc_ddr7;
+/delete-node/ &mdlc_dsp;
+/delete-node/ &mdlc_gpc;
+/delete-node/ &mdlc_hscn;
+/delete-node/ &mdlc_hscs;
+/delete-node/ &mdlc_imn;
+/delete-node/ &mdlc_ims;
+/delete-node/ &mdlc_mm;
+/delete-node/ &mdlc_npu0;
+/delete-node/ &mdlc_npu1;
+/delete-node/ &mdlc_pere;
+/delete-node/ &mdlc_perw;
+/delete-node/ &mdlc_rt;
+/delete-node/ &mdlc_scp;
+/delete-node/ &mdlc_top;
+/delete-node/ &mdlc_vio;
+/delete-node/ &mdlc_vipn;
+/delete-node/ &mdlc_vips;
+
 / {
 	model = "Renesas Ironhide board based on r8a78000, SCMI variant";
 };
