@@ -450,6 +450,13 @@
 	};
 };
 
+&ufs1 {
+	clocks = <&scmi_clk SCMI_CLOCK_S0D4_PERE_MAIN>,
+		 <&ufs1_ref_clk>;
+	power-domains = <&scmi_devpd SCMI_PD_UFS1>;
+	resets = <&scmi_reset SCMI_RESET_UFS1>;
+};
+
 &usb20 {
 	pinctrl-0 = <&usb20_mux_pins>, <&usb20_pulldown_pins>, <&usb20_pullup_pins>;
 };
