@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
- * Device Tree Source for the Ironhide board, pins controlled through SCMI
+ * Device Tree Source for the Ironhide board, SCMI variant
  *
  * Copyright (C) 2026 BayLibre, SAS
  */
 
 #include "r8a78000-ironhide.dts"
+#include "r8a78000-scmi-perf.h"
 
 /delete-node/ &eth25g2_pins;
 /delete-node/ &ethes0_pins;
@@ -23,7 +24,135 @@
 /delete-node/ &usb31_pins;
 
 / {
-	model = "Renesas Ironhide board based on r8a78000, SCMI pin control";
+	model = "Renesas Ironhide board based on r8a78000, SCMI variant";
+};
+
+&a720_0 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU0>;
+};
+
+&a720_1 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU0>;
+};
+
+&a720_2 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU0>;
+};
+
+&a720_3 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU0>;
+};
+
+&a720_4 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU1>;
+};
+
+&a720_5 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU1>;
+};
+
+&a720_6 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU1>;
+};
+
+&a720_7 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU1>;
+};
+
+&a720_8 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU2>;
+};
+
+&a720_9 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU2>;
+};
+
+&a720_10 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU2>;
+};
+
+&a720_11 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU2>;
+};
+
+&a720_12 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU3>;
+};
+
+&a720_13 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU3>;
+};
+
+&a720_14 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU3>;
+};
+
+&a720_15 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU3>;
+};
+
+&a720_16 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU4>;
+};
+
+&a720_17 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU4>;
+};
+
+&a720_18 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU4>;
+};
+
+&a720_19 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU4>;
+};
+
+&a720_20 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU5>;
+};
+
+&a720_21 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU5>;
+};
+
+&a720_22 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU5>;
+};
+
+&a720_23 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU5>;
+};
+
+&a720_24 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU6>;
+};
+
+&a720_25 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU6>;
+};
+
+&a720_26 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU6>;
+};
+
+&a720_27 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU6>;
+};
+
+&a720_28 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU7>;
+};
+
+&a720_29 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU7>;
+};
+
+&a720_30 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU7>;
+};
+
+&a720_31 {
+	clocks = <&scmi_dvfs SCMI_PERF_APU7>;
 };
 
 &gpio0 {
@@ -78,6 +207,11 @@
 };
 
 &scmi {
+	scmi_dvfs: protocol@13 {
+		reg = <0x13>;
+		#clock-cells = <1>;
+	};
+
 	scmi_pinctrl: protocol@19 {
 		reg = <0x19>;
 
