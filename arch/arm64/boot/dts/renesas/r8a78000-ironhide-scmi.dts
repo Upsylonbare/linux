@@ -10,6 +10,7 @@
 #include "r8a78000-scmi-perf.h"
 #include "r8a78000-scmi-power.h"
 #include "r8a78000-scmi-reset.h"
+#include "r8a78000-scmi-sensor.h"
 
 /delete-node/ &eth25g2_pins;
 /delete-node/ &ethes0_pins;
@@ -58,6 +59,24 @@
 
 / {
 	model = "Renesas Ironhide board based on r8a78000, SCMI variant";
+
+	thermal-zones {
+		dbsc-thermal {
+			thermal-sensors = <&scmi_sensors SCMI_SENSOR_TSC1>;
+		};
+
+		scp-rt-thermal {
+			thermal-sensors = <&scmi_sensors SCMI_SENSOR_TSC2>;
+		};
+
+		npu-apu-thermal {
+			thermal-sensors = <&scmi_sensors SCMI_SENSOR_TSC3>;
+		};
+
+		dsp-thermal {
+			thermal-sensors = <&scmi_sensors SCMI_SENSOR_TSC4>;
+		};
+	};
 };
 
 &a720_0 {
@@ -188,47 +207,100 @@
 	clocks = <&scmi_dvfs SCMI_PERF_APU7>;
 };
 
+&eth_pcs {
+	clocks = <&scmi_clk SCMI_CLOCK_XPCS0>,
+		 <&scmi_clk SCMI_CLOCK_XPCS1>,
+		 <&scmi_clk SCMI_CLOCK_XPCS2>,
+		 <&scmi_clk SCMI_CLOCK_XPCS3>,
+		 <&scmi_clk SCMI_CLOCK_XPCS4>,
+		 <&scmi_clk SCMI_CLOCK_XPCS5>,
+		 <&scmi_clk SCMI_CLOCK_XPCS6>,
+		 <&scmi_clk SCMI_CLOCK_XPCS7>;
+	power-domains = <&scmi_devpd SCMI_PD_MPP2>;
+	resets = <&scmi_reset SCMI_RESET_XPCS0>,
+		 <&scmi_reset SCMI_RESET_XPCS1>,
+		 <&scmi_reset SCMI_RESET_XPCS2>,
+		 <&scmi_reset SCMI_RESET_XPCS3>,
+		 <&scmi_reset SCMI_RESET_XPCS4>,
+		 <&scmi_reset SCMI_RESET_XPCS5>,
+		 <&scmi_reset SCMI_RESET_XPCS6>,
+		 <&scmi_reset SCMI_RESET_XPCS7>;
+};
+
 &gpio0 {
+	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 0 28>;
 };
 
 &gpio1 {
+	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 28 22>;
 };
 
 &gpio2 {
+	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 50 29>;
 };
 
 &gpio3 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERE_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERE_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 79 17>;
 };
 
 &gpio4 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERE_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERE_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 96 16>;
 };
 
 &gpio5 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 112 23>;
 };
 
 &gpio6 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 135 31>;
 };
 
 &gpio7 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 166 31>;
 };
 
 &gpio8 {
+	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 197 16>, <&scmi_pinctrl 26 213 6>;
 };
 
 &gpio9 {
+	clocks = <&scmi_clk SCMI_CLOCK_HSCN_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_HSCN_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 219 17>;
 };
 
 &gpio10 {
+	clocks = <&scmi_clk SCMI_CLOCK_HSCN_GPIODM0>;
+	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	resets = <&scmi_reset SCMI_RESET_HSCN_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 236 14>;
 };
 
@@ -312,6 +384,23 @@
 	resets = <&scmi_reset SCMI_RESET_I2C8>;
 };
 
+&mp_phy {
+	clocks = <&scmi_clk SCMI_CLOCK_MPPHY01>,
+		 <&scmi_clk SCMI_CLOCK_MPPHY11>,
+		 <&scmi_clk SCMI_CLOCK_MPPHY21>,
+		 <&scmi_clk SCMI_CLOCK_MPPHY31>,
+		 <&scmi_clk SCMI_CLOCK_MPPHY02>;
+	power-domains = <&scmi_devpd SCMI_PD_MPP0>,
+			<&scmi_devpd SCMI_PD_MPP1>,
+			<&scmi_devpd SCMI_PD_MPP2>,
+			<&scmi_devpd SCMI_PD_MPP3>;
+	resets = <&scmi_reset SCMI_RESET_MPPHY01>,
+		 <&scmi_reset SCMI_RESET_MPPHY11>,
+		 <&scmi_reset SCMI_RESET_MPPHY21>,
+		 <&scmi_reset SCMI_RESET_MPPHY31>,
+		 <&scmi_reset SCMI_RESET_MPPHY02>;
+};
+
 &msiof0 {
 	clocks = <&scmi_clk SCMI_CLOCK_MSO_SCP_MAIN>;
 	power-domains = <&scmi_devpd SCMI_PD_SCP>;
@@ -360,11 +449,43 @@
 	resets = <&scmi_reset SCMI_RESET_MSI7>;
 };
 
+&pciec40 {
+	clocks = <&scmi_clk SCMI_CLOCK_PCI401>, <&pcie40_clkref>;
+	power-domains = <&scmi_devpd SCMI_PD_PCI4>;
+	resets = <&scmi_reset SCMI_RESET_PCI401>;
+};
+
+&pciec40_rp {
+	resets = <&scmi_reset SCMI_RESET_U266_PCIE4>;
+};
+
+&pciec41 {
+	clocks = <&scmi_clk SCMI_CLOCK_PCI411>, <&pcie41_clkref>;
+	power-domains = <&scmi_devpd SCMI_PD_PCI4>;
+	resets = <&scmi_reset SCMI_RESET_PCI411>;
+};
+
 &pfc {
 	/delete-property/ pinctrl-0;
 	/delete-property/ pinctrl-names;
 
 	status = "reserved";
+};
+
+&rswitch3 {
+	clocks = <&scmi_clk SCMI_CLOCK_RSW3>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSN>,
+		 <&scmi_clk SCMI_CLOCK_RSW3AES>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES0>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES1>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES2>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES3>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES4>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES5>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES6>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES7>,
+		 <&scmi_clk SCMI_CLOCK_RSW3MFWD>;
+	power-domains = <&scmi_devpd SCMI_PD_RSW>;
 };
 
 &scif0 {
@@ -528,6 +649,12 @@
 	};
 };
 
+&tsnes3 {
+	clocks = <&scmi_clk SCMI_CLOCK_RSW3TSN>,
+		 <&scmi_clk SCMI_CLOCK_RSW3TSNTES3>;
+	power-domains = <&scmi_devpd SCMI_PD_RSW>;
+};
+
 &ufs1 {
 	clocks = <&scmi_clk SCMI_CLOCK_S0D4_PERE_MAIN>,
 		 <&ufs1_ref_clk>;
@@ -536,17 +663,29 @@
 };
 
 &usb20 {
+	clocks = <&scmi_clk SCMI_CLOCK_US31>;
+	power-domains = <&scmi_devpd SCMI_PD_USB>;
+	resets = <&scmi_reset SCMI_RESET_US31>;
 	pinctrl-0 = <&usb20_mux_pins>, <&usb20_pulldown_pins>, <&usb20_pullup_pins>;
 };
 
 &usb21 {
+	clocks = <&scmi_clk SCMI_CLOCK_US33>;
+	power-domains = <&scmi_devpd SCMI_PD_USB>;
+	resets = <&scmi_reset SCMI_RESET_US33>;
 	pinctrl-0 = <&usb21_mux_pins>, <&usb21_pulldown_pins>, <&usb21_pullup_pins>;
 };
 
 &usb30 {
+	clocks = <&scmi_clk SCMI_CLOCK_US30>;
+	power-domains = <&scmi_devpd SCMI_PD_USB>;
+	resets = <&scmi_reset SCMI_RESET_US30>;
 	pinctrl-0 = <&usb30_mux_pins>, <&usb30_pulldown_pins>, <&usb30_pullup_pins>;
 };
 
 &usb31 {
+	clocks = <&scmi_clk SCMI_CLOCK_US32>;
+	power-domains = <&scmi_devpd SCMI_PD_USB>;
+	resets = <&scmi_reset SCMI_RESET_US32>;
 	pinctrl-0 = <&usb31_mux_pins>, <&usb31_pulldown_pins>, <&usb31_pullup_pins>;
 };
