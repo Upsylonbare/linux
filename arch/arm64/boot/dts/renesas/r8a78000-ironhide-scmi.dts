@@ -229,77 +229,77 @@
 
 &gpio0 {
 	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_AON>;
 	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 0 28>;
 };
 
 &gpio1 {
 	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_AON>;
 	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 28 22>;
 };
 
 &gpio2 {
 	clocks = <&scmi_clk SCMI_CLOCK_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_AON>;
 	resets = <&scmi_reset SCMI_RESET_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 50 29>;
 };
 
 &gpio3 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERE_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERE_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 79 17>;
 };
 
 &gpio4 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERE_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERE_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 96 16>;
 };
 
 &gpio5 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 112 23>;
 };
 
 &gpio6 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 135 31>;
 };
 
 &gpio7 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 166 31>;
 };
 
 &gpio8 {
 	clocks = <&scmi_clk SCMI_CLOCK_PERW_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_PERW_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 197 16>, <&scmi_pinctrl 26 213 6>;
 };
 
 &gpio9 {
 	clocks = <&scmi_clk SCMI_CLOCK_HSCN_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_HSCN_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 219 17>;
 };
 
 &gpio10 {
 	clocks = <&scmi_clk SCMI_CLOCK_HSCN_GPIODM0>;
-	power-domains = <&scmi_devpd SCMI_PD_VIPN>;
+	power-domains = <&scmi_devpd SCMI_PD_APL>;
 	resets = <&scmi_reset SCMI_RESET_HSCN_GPIODM0>;
 	gpio-ranges = <&scmi_pinctrl 0 236 14>;
 };
